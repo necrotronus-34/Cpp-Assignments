@@ -1,37 +1,43 @@
 #include <iostream>
-Using namespace std;
-class Vehical
-{
+#include <iomanip>
+using namespace std;
+class Rectangle {
+private:
+ double length;
+ double breadth;
 public:
-Void Display_Vehical()
-{
-cout << "It is a vehical class."<<endl;
-}
+ // Member function defined inside the class
+ void setDimensions(double l, double b) {
+ length = l;
+ breadth = b;
+ }
+ // Member function declarations for definition outside class
+ double calculateArea() const;
+ double calculatePerimeter() const;
+ void display() const;
 };
-class car : public Vehical
-{
-public:
-void Display_Car()
-{
-cout<<"It is a car class."<<endl;
+// Definition outside the class using scope resolution operator ::
+double Rectangle::calculateArea() const {
+ return length * breadth;
 }
-};
-class ElectricCar : public car
-{
-public:
-Voia Display_Electric Car()
-{
-Cout << " It is a electricCar class."endl;
+double Rectangle::calculatePerimeter() const {
+ return 2 * (length + breadth);
 }
-};
-int main()
-{
-ElectricCar Ev;
-
-EV.Display_Vehical();
-
-EV.Display_car();
-
-EV.Display_ElectricCar ();
-return 0
+void Rectangle::display() const {
+ cout << "\n--- Rectangle Details ---\n";
+ cout << "Length : " << length << " units\n";
+ cout << "Breadth : " << breadth << " units\n";
+ cout << "Area : " << calculateArea() << " sq units\n";
+ cout << "Perimeter : " << calculatePerimeter() << " units\n";
+}
+int main() {
+ Rectangle rect;
+ double l, b;
+ cout << "Enter length of rectangle: ";
+ cin >> l;
+ cout << "Enter breadth of rectangle: ";
+ cin >> b;
+ rect.setDimensions(l, b);
+ rect.display();
+ return 0;
 }
