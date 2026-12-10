@@ -1,7 +1,0 @@
-#include <iostream>
-using namespace std;
-int main() {
- // Display the Hello World message
- cout << "Hello World!!" << endl;
- return 0;
-}
